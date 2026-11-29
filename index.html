@@ -1590,6 +1590,113 @@ button.landing-option.landing-option-gold small{
   white-space:nowrap;
 } 
   
+/* LOGIN MODAL */
+
+.login-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,0.88);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.login-modal-content{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  box-sizing:border-box;
+  background:#101210;
+  border:1px solid #8F762B;
+  border-radius:14px;
+  padding:35px 24px 28px;
+  text-align:center;
+  color:#ffffff;
+}
+
+.login-close{
+  position:absolute;
+  top:10px;
+  right:14px;
+  background:transparent;
+  border:0;
+  color:#ffffff;
+  font-size:30px;
+  cursor:pointer;
+}
+
+.login-modal-content h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:23px;
+  font-weight:800;
+  font-style:italic;
+  margin:0 0 22px;
+}
+
+.login-modal-content h3{
+  color:#D6B94A;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:32px;
+  font-weight:800;
+  font-style:italic;
+  margin:0 0 5px;
+}
+
+.login-modal-content p{
+  color:#A1A797;
+  font-size:14px;
+  margin:0 0 25px;
+}
+
+#loginForm{
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  gap:9px;
+}
+
+#loginForm label{
+  color:#ffffff;
+  font-size:13px;
+  font-weight:700;
+  margin-top:8px;
+}
+
+#loginForm input{
+  width:100%;
+  box-sizing:border-box;
+  padding:14px;
+  background:#20241F;
+  border:1px solid #454940;
+  border-radius:7px;
+  color:#ffffff;
+  font-size:15px;
+}
+
+.login-submit{
+  margin-top:15px;
+  padding:14px;
+  background:#D6B94A;
+  color:#090A09;
+  border:0;
+  border-radius:7px;
+  font-size:17px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.forgot-password{
+  margin-top:18px;
+  background:transparent;
+  border:0;
+  color:#D6B94A;
+  font-size:14px;
+  cursor:pointer;
+}
+
 </style>
 </head>
 
@@ -1661,6 +1768,70 @@ button.landing-option.landing-option-gold small{
 
 </div>
 </section>
+
+<!-- LOGIN MODAL -->
+<div class="login-modal" id="loginModal">
+
+  <div class="login-modal-content">
+
+    <button class="login-close" id="loginClose" type="button">×</button>
+
+    <h2>THE MOVE METHOD</h2>
+
+    <h3>WELCOME BACK</h3>
+
+    <p>Sign in to continue your training</p>
+
+    <form id="loginForm">
+
+      <label for="loginEmail">EMAIL</label>
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="loginPassword">PASSWORD</label>
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit" class="login-submit">
+        SIGN IN
+      </button>
+
+    </form>
+
+    <button type="button" class="forgot-password">
+      Forgot password?
+    </button>
+
+  </div>
+</div>
+
+<script>
+const loginModal = document.getElementById('loginModal');
+const landingLogin = document.getElementById('landingLogin');
+const loginClose = document.getElementById('loginClose');
+
+landingLogin.addEventListener('click', () => {
+  loginModal.style.display = 'flex';
+});
+
+loginClose.addEventListener('click', () => {
+  loginModal.style.display = 'none';
+});
+
+loginModal.addEventListener('click', (event) => {
+  if (event.target === loginModal) {
+    loginModal.style.display = 'none';
+  }
+});
+</script>
 
 
 <div class="landing-tagline">
