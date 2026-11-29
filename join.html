@@ -165,6 +165,22 @@ input{
   </a>
 
 </div>
+<script>
+document.getElementById('joinForm').addEventListener('submit', function(event) {
 
+  event.preventDefault();
+
+  const password = document.getElementById('joinPassword').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  if (password !== confirmPassword) {
+    alert('Passwords do not match. Please try again.');
+    return;
+  }
+
+  alert('Passwords match! Account registration will be available soon.');
+
+});
+</script>
 </body>
 </html>
