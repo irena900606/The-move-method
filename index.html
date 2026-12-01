@@ -1574,23 +1574,32 @@ button.landing-option.landing-option-gold small{
   letter-spacing:-0.5px;
   transform:skewX(-8deg);
 }
- .landing-tagline{
-  position:relative;
+  
+  .landing-tagline{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
   width:100%;
   box-sizing:border-box;
   margin-top:0;
   padding:10px 4px;
-
   background:#090a09;
-
-  color:#8F762B;
-  text-align:center;
+  color:#ffffff;
   font-family:'Barlow Condensed',sans-serif;
   font-size:clamp(18px,4.8vw,23px);
   font-weight:700;
-  letter-spacing:3px;
+  letter-spacing:4px;
   white-space:nowrap;
-} 
+}
+
+.landing-tagline span{
+  display:block;
+  width:35px;
+  height:2px;
+  flex-shrink:0;
+  background:#d6b94a;
+}
   
 /* LOGIN MODAL */
 
