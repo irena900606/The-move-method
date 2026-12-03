@@ -1566,13 +1566,23 @@ button.landing-option.landing-option-gold small{
 } 
  
 .landing-hero h1{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
   margin-top:270px;
-  transform:translateY(75px) scale(0.88);
+  transform:translateY(75px);
   transform-origin:center;
-  letter-spacing:3.5px;
-  line-height:0.92;
-  font-style:italic;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(19px,5vw,28px);
+  font-weight:700;
+  font-style:normal;
+  letter-spacing:4px;
+  line-height:1;
+  white-space:nowrap;
 }
+  
   .landing-hero h1 .move-word,
 .landing-hero h1 .stronger-word{
   color:#ffffff;
