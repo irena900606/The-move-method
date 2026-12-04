@@ -1445,7 +1445,7 @@ button.landing-option.landing-option-gold small{
   transform:translateY(200px);
 }
 
-  .landing-option{
+ .landing-option{
   flex:1;
   min-width:0;
   display:flex;
@@ -1459,60 +1459,10 @@ button.landing-option.landing-option-gold small{
   color:#ffffff;
   font-family:Arial,Helvetica,sans-serif;
   cursor:pointer;
-  position:relative;
+  position:static;
   transform:none;
-  isolation:isolate;
-}
-
-.landing-option::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:-12px;
-  transform:translateX(-50%);
-  width:140%;
-  height:110%;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(ellipse at 20% 75%, rgba(255,255,255,.20) 0 3%, transparent 22%),
-    radial-gradient(ellipse at 75% 80%, rgba(255,255,255,.17) 0 4%, transparent 24%),
-    radial-gradient(ellipse at 48% 90%, rgba(255,255,255,.13) 0 5%, transparent 30%);
-}
-
-.landing-option::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  bottom:-8px;
-  transform:translateX(-50%);
-  width:140%;
-  height:110%;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(circle at 8% 70%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 16% 85%, #ffffff 0 1.5px, transparent 2px),
-    radial-gradient(circle at 25% 63%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 34% 78%, #ffffff 0 2px, transparent 2.8px),
-    radial-gradient(circle at 43% 91%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 55% 72%, #ffffff 0 1.5px, transparent 2.2px),
-    radial-gradient(circle at 65% 88%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 76% 68%, #ffffff 0 2px, transparent 2.8px),
-    radial-gradient(circle at 87% 82%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 95% 73%, #ffffff 0 1.5px, transparent 2.2px),
-    radial-gradient(circle at 13% 94%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 38% 60%, #ffffff 0 1px, transparent 1.8px),
-    radial-gradient(circle at 70% 58%, #ffffff 0 1px, transparent 1.8px);
-  opacity:.8;
 }
   
-
-.landing-option > *{
-  position:relative;
-  z-index:1;
-}
-
 .landing-option svg{
   width:34px;
   height:34px;
@@ -1612,15 +1562,26 @@ button.landing-option.landing-option-gold small{
   text-align:left;
   z-index:2;
 }
-
- .landing-features .feature-gold,
-.landing-hero h1 .brand-move{
+.landing-features .feature-gold{
   background:linear-gradient(
     180deg,
     #fff9d6 0%,
     #ffe878 30%,
     #e5b832 65%,
     #fff1a3 100%
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.landing-hero h1 .brand-move{
+  background:linear-gradient(
+    180deg,
+    #fff2a3 0%,
+    #ffd700 30%,
+    #e5a900 65%,
+    #ffdf55 100%
   );
   -webkit-background-clip:text;
   background-clip:text;
