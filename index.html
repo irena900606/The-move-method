@@ -1468,20 +1468,45 @@ button.landing-option.landing-option-gold small{
   content:"";
   position:absolute;
   left:50%;
-  bottom:-5px;
+  bottom:-12px;
   transform:translateX(-50%);
-  width:125%;
-  height:85%;
-  background:
-    radial-gradient(ellipse at 50% 65%, rgba(255,255,255,.55) 0%, transparent 48%),
-    radial-gradient(ellipse at 25% 75%, rgba(255,255,255,.45) 0%, transparent 35%),
-    radial-gradient(ellipse at 75% 75%, rgba(255,255,255,.4) 0%, transparent 38%),
-    radial-gradient(ellipse at 50% 90%, rgba(255,255,255,.3) 0%, transparent 55%);
-  filter:blur(9px);
-  opacity:.8;
+  width:140%;
+  height:110%;
   pointer-events:none;
   z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 75%, rgba(255,255,255,.20) 0 3%, transparent 22%),
+    radial-gradient(ellipse at 75% 80%, rgba(255,255,255,.17) 0 4%, transparent 24%),
+    radial-gradient(ellipse at 48% 90%, rgba(255,255,255,.13) 0 5%, transparent 30%);
 }
+
+.landing-option::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-8px;
+  transform:translateX(-50%);
+  width:140%;
+  height:110%;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle at 8% 70%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 16% 85%, #ffffff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 25% 63%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 34% 78%, #ffffff 0 2px, transparent 2.8px),
+    radial-gradient(circle at 43% 91%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 55% 72%, #ffffff 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 65% 88%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 76% 68%, #ffffff 0 2px, transparent 2.8px),
+    radial-gradient(circle at 87% 82%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 95% 73%, #ffffff 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 13% 94%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 38% 60%, #ffffff 0 1px, transparent 1.8px),
+    radial-gradient(circle at 70% 58%, #ffffff 0 1px, transparent 1.8px);
+  opacity:.8;
+}
+  
 
 .landing-option > *{
   position:relative;
