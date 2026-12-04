@@ -1445,7 +1445,7 @@ button.landing-option.landing-option-gold small{
   transform:translateY(200px);
 }
 
-.landing-option{
+  .landing-option{
   flex:1;
   min-width:0;
   display:flex;
@@ -1459,8 +1459,33 @@ button.landing-option.landing-option-gold small{
   color:#ffffff;
   font-family:Arial,Helvetica,sans-serif;
   cursor:pointer;
-  position:static;
+  position:relative;
   transform:none;
+  isolation:isolate;
+}
+
+.landing-option::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-5px;
+  transform:translateX(-50%);
+  width:125%;
+  height:85%;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(255,255,255,.55) 0%, transparent 48%),
+    radial-gradient(ellipse at 25% 75%, rgba(255,255,255,.45) 0%, transparent 35%),
+    radial-gradient(ellipse at 75% 75%, rgba(255,255,255,.4) 0%, transparent 38%),
+    radial-gradient(ellipse at 50% 90%, rgba(255,255,255,.3) 0%, transparent 55%);
+  filter:blur(9px);
+  opacity:.8;
+  pointer-events:none;
+  z-index:0;
+}
+
+.landing-option > *{
+  position:relative;
+  z-index:1;
 }
 
 .landing-option svg{
