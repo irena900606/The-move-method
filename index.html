@@ -1454,23 +1454,6 @@ button.landing-option.landing-option-gold small{
   border-bottom:1px solid rgba(255,212,0,.65);
 }
 
-.landing-journey-options::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    linear-gradient(
-      112deg,
-      transparent 46%,
-      rgba(255,212,0,.15) 48%,
-      #FFD400 48.3%,
-      rgba(255,212,0,.15) 48.7%,
-      transparent 51%
-    );
-}
-
 .landing-option{
   flex:1;
   min-width:0;
@@ -1532,8 +1515,14 @@ button.landing-option.landing-option-gold small{
 
 .landing-option small{
   color:#bdbdbd;
-  font-size:clamp(7px,1.9vw,11px);
+  font-size:clamp(10px,2.6vw,14px);
   white-space:nowrap;
+  line-height:1.4;
+}
+
+#landingMember .landing-option-text small{
+  align-self:center;
+  text-align:center;
 }
 
 .landing-option-gold{
