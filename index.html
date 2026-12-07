@@ -1443,53 +1443,112 @@ button.landing-option.landing-option-gold small{
   width:100%;
   margin-top:25px;
   transform:translateY(200px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  padding:14px 8px;
+  min-height:108px;
+  background:#090a09;
+  border-top:1px solid rgba(255,212,0,.65);
+  border-bottom:1px solid rgba(255,212,0,.65);
 }
 
- .landing-option{
+.landing-journey-options::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 46%,
+      rgba(255,212,0,.15) 48%,
+      #FFD400 48.3%,
+      rgba(255,212,0,.15) 48.7%,
+      transparent 51%
+    );
+}
+
+.landing-option{
   flex:1;
   min-width:0;
   display:flex;
-  flex-direction:column;
+  flex-direction:row;
   align-items:center;
-  justify-content:center;
-  gap:12px;
-  padding:8px 5px;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px;
   background:transparent;
   border:0;
   color:#ffffff;
   font-family:Arial,Helvetica,sans-serif;
   cursor:pointer;
-  position:static;
-  transform:none;
+  position:relative;
+  z-index:1;
 }
-  
+
 .landing-option svg{
   width:34px;
   height:34px;
   flex-shrink:0;
 }
 
+.landing-option-text{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-width:0;
+  gap:5px;
+}
+
+#landingLogin .landing-option-text{
+  align-items:flex-start;
+  text-align:left;
+}
+
+#landingMember .landing-option-text{
+  align-items:flex-end;
+  text-align:right;
+}
+
 .landing-option strong{
-  font-size:clamp(12px,2.8vw,21px);
-  letter-spacing:1px;
+  font-size:clamp(9px,2.7vw,16px);
+  letter-spacing:.6px;
   white-space:nowrap;
 }
 
 .landing-option small{
-  color:#dddddd;
-  font-size:clamp(10px,2.2vw,15px);
+  color:#bdbdbd;
+  font-size:clamp(7px,1.9vw,11px);
   white-space:nowrap;
 }
 
 .landing-option-gold{
-  color:#d6b94a;
+  color:#FFD400;
+}
+
+.landing-option-gold small{
+  color:#FFD400;
 }
 
 .landing-option-divider{
-  width:1px;
-  background:#d6b94a;
+  width:2px;
+  height:65px;
+  align-self:center;
   flex-shrink:0;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    #FFD400 20%,
+    #FFD400 80%,
+    transparent
+  );
+  transform:skewX(-18deg);
+  box-shadow:0 0 10px rgba(255,212,0,.55);
 }
+
 
 /* OLD BUTTON RESET */
 
