@@ -2005,7 +2005,9 @@ const loginClose = document.getElementById('loginClose');
 landingLogin.addEventListener('click', () => {
   loginModal.style.display = 'flex';
 });
-
+if (window.location.hash === '#login') {
+  loginModal.style.display = 'flex';
+}
 loginClose.addEventListener('click', () => {
   loginModal.style.display = 'none';
 });
