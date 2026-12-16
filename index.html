@@ -2048,6 +2048,27 @@ loginModal.addEventListener('click', (event) => {
 landingMember.addEventListener('click', () => {
   window.location.href = 'join.html';
 });
+    const loginForm = document.getElementById('loginForm');
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById('landingPage').style.display = 'none';
+  document.getElementById('appContainer').style.display = 'block';
+});
 </script>
   
 </div>
