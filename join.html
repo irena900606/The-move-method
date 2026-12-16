@@ -171,11 +171,23 @@ input{
 </a>
 
 </div>
-<script>
-document.getElementById('joinForm').addEventListener('submit', function(event) {
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://azzfyzlxeksicbtgtzsr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_b76RXSO0tzjVIps44cxD8w_k6nkBRNc';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById('joinForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
+  const name = document.getElementById('joinName').value.trim();
+  const email = document.getElementById('joinEmail').value.trim();
   const password = document.getElementById('joinPassword').value;
   const confirmPassword = document.getElementById('confirmPassword').value;
 
@@ -184,9 +196,25 @@ document.getElementById('joinForm').addEventListener('submit', function(event) {
     return;
   }
 
-  alert('Passwords match! Account registration will be available soon.');
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name
+      },
+      emailRedirectTo: 'https://irena900606.github.io/The-move-method/'
+    }
+  });
 
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Registration successful! Please check your email to confirm your account.');
 });
 </script>
+
 </body>
 </html>
