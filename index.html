@@ -2015,6 +2015,15 @@ button.landing-option.landing-option-gold small{
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = 'https://azzfyzlxeksicbtgtzsr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_b76RXSO0tzjVIps44cxD8w_k6nkBRNc';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+  <script>
 const loginModal = document.getElementById('loginModal');
 const landingLogin = document.getElementById('landingLogin');
 const loginClose = document.getElementById('loginClose');
