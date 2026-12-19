@@ -2122,8 +2122,55 @@ loginForm.addEventListener('submit', async (event) => {
     return;
   }
 
-  document.getElementById('landingPage').style.display = 'none';
+  const userName =
+  data.user.user_metadata.full_name ||
+  data.user.email.split('@')[0];
+
+const welcomeScreen = document.getElementById('welcomeScreen');
+const welcomeBrand = document.getElementById('welcomeBrand');
+const welcomeGreeting = document.getElementById('welcomeGreeting');
+const welcomeName = document.getElementById('welcomeName');
+const welcomeEnter = document.getElementById('welcomeEnter');
+
+document.getElementById('landingPage').style.display = 'none';
+document.getElementById('appContainer').style.display = 'none';
+
+welcomeScreen.style.display = 'flex';
+welcomeGreeting.style.display = 'none';
+welcomeEnter.style.display = 'none';
+
+welcomeName.textContent = userName + '!';
+welcomeBrand.innerHTML = '';
+
+const parts = [
+  { text: 'THE ', color: '#f4f5ef' },
+  { text: 'MOVE', color: '#e5c84b' },
+  { text: ' METHOD', color: '#f4f5ef' }
+];
+
+for (const part of parts) {
+  const span = document.createElement('span');
+  span.style.color = part.color;
+  welcomeBrand.appendChild(span);
+
+  for (const letter of part.text) {
+    span.textContent += letter;
+    await new Promise(resolve => setTimeout(resolve, 85));
+  }
+}
+
+await new Promise(resolve => setTimeout(resolve, 700));
+
+welcomeBrand.style.display = 'none';
+welcomeGreeting.style.display = 'flex';
+
+await new Promise(resolve => setTimeout(resolve, 600));
+welcomeEnter.style.display = 'block';
+
+welcomeEnter.addEventListener('click', () => {
+  welcomeScreen.style.display = 'none';
   document.getElementById('appContainer').style.display = 'block';
+});
 });
 </script>
   
