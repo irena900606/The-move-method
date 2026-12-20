@@ -2124,8 +2124,9 @@ loginForm.addEventListener('submit', async (event) => {
   }
 
   const userName =
-  data.user.user_metadata.full_name ||
-  data.user.email.split('@')[0];
+  (data.user.user_metadata.full_name || data.user.email.split('@')[0])
+  .trim()
+  .split(/\s+/)[0];
 
 const welcomeScreen = document.getElementById('welcomeScreen');
 const welcomeBrand = document.getElementById('welcomeBrand');
