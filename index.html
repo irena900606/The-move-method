@@ -2172,7 +2172,19 @@ welcomeGreeting.style.display = 'flex';
 await new Promise(resolve => setTimeout(resolve, 600));
 welcomeEnter.style.display = 'block';
 
-welcomeEnter.addEventListener('click', () => {
+welcomeEnter.addEventListener('click', async () => {
+
+  if (isNewMember) {
+    const { error } = await supabaseClient.auth.updateUser({
+      data: { is_new_member: false }
+    });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+  }
+
   welcomeScreen.style.display = 'none';
   document.getElementById('appContainer').style.display = 'block';
 });
