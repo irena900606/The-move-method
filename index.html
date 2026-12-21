@@ -2035,7 +2035,7 @@ button.landing-option.landing-option-gold small{
   THE <span class="login-brand-move">MOVE</span> METHOD
 </h2>
 
-    <h3>WELCOME BACK</h3>
+    <h3 id="welcomeTitle">WELCOME BACK</h3>
 
     <p>Sign in to continue your training</p>
 
@@ -2131,9 +2131,11 @@ loginForm.addEventListener('submit', async (event) => {
 const welcomeScreen = document.getElementById('welcomeScreen');
 const welcomeBrand = document.getElementById('welcomeBrand');
 const welcomeGreeting = document.getElementById('welcomeGreeting');
+const welcomeTitle = document.getElementById('welcomeTitle');
 const welcomeName = document.getElementById('welcomeName');
 const welcomeEnter = document.getElementById('welcomeEnter');
-
+const isNewMember = data.user.user_metadata.is_new_member === true;
+  
 document.getElementById('landingPage').style.display = 'none';
 document.getElementById('appContainer').style.display = 'none';
 
@@ -2141,6 +2143,7 @@ welcomeScreen.style.display = 'flex';
 welcomeGreeting.style.display = 'none';
 welcomeEnter.style.display = 'none';
 
+welcomeTitle.textContent = isNewMember ? 'WELCOME TO THE METHOD' : 'WELCOME BACK';
 welcomeName.textContent = userName + '!';
 welcomeBrand.innerHTML = '';
   
