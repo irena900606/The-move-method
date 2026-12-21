@@ -2841,7 +2841,7 @@ welcomeEnter.addEventListener('click', () => {
 const MEMBERSHIP_START = new Date(2026, 9, 26);
 
 let displayedMonth = new Date(2026, 10, 1);
-let selectedDate = new Date(2026, 10, 2);
+let selectedDate = null;
 window.moveSelectedDate = selectedDate;
 const monthTitle = document.getElementById("monthTitle");
 const calendarGrid = document.getElementById("calendarGrid");
@@ -2905,9 +2905,9 @@ for(let i=0; i<offset; i++){
     const locked = date < MEMBERSHIP_START;
     button.disabled = locked;
 
-    if(sameDate(date,selectedDate)){
-      button.classList.add("selected");
-    }
+    if(selectedDate && sameDate(date,selectedDate)){
+  button.classList.add("selected");
+}
 
     button.addEventListener("click",()=>{
       if(locked) return;
@@ -3003,7 +3003,6 @@ document.querySelectorAll(".day-header").forEach(header=>{
 });
 
 renderCalendar();
-showWorkoutForDate(selectedDate);
 
 const openToolsButton = document.getElementById("openTools");
 const toolsPage = document.getElementById("toolsPage");
