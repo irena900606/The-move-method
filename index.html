@@ -2856,7 +2856,11 @@ welcomeEnter.addEventListener('click', async () => {
 <script>
 const MEMBERSHIP_START = new Date(2026, 9, 26);
 
-let displayedMonth = new Date(2026, 10, 1);
+let displayedMonth = new Date(
+  new Date().getFullYear(),
+  new Date().getMonth(),
+  1
+);
 let selectedDate = null;
 window.moveSelectedDate = selectedDate;
 const monthTitle = document.getElementById("monthTitle");
