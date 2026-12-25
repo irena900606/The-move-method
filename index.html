@@ -2855,29 +2855,62 @@ welcomeEnter.addEventListener('click', async () => {
 </section>
   
 </section>
-  <section id="accountPage" style="display:none; padding:25px;">
+  <section id="accountPage" class="account-page" style="display:none;">
 
-  <h2 style="text-align:center; color:#d6b94a; letter-spacing:2px;">
-    MY ACCOUNT
-  </h2>
+  <h2 class="account-title">MY ACCOUNT</h2>
 
-  <div class="tools-divider"></div>
+  <div class="account-section">
+    <h3>MEMBERSHIP</h3>
+    <div class="account-row">
+      <span>STATUS</span>
+      <span>—</span>
+    </div>
+    <div class="account-row">
+      <span>START DATE</span>
+      <span>—</span>
+    </div>
+    <div class="account-row">
+      <span>EXPIRY DATE</span>
+      <span>—</span>
+    </div>
+  </div>
 
-  <h3>MEMBERSHIP</h3>
+  <div class="account-section">
+    <h3>PAYMENT</h3>
+    <div class="account-row">
+      <span>PAYMENT METHOD</span>
+      <span>—</span>
+    </div>
+    <div class="account-row">
+      <span>NEXT PAYMENT</span>
+      <span>—</span>
+    </div>
+    <div class="account-row">
+      <span>PAYMENT HISTORY</span>
+      <span>—</span>
+    </div>
+  </div>
 
-  <h3>PAYMENT</h3>
+  <div class="account-section">
+    <h3>PERSONAL DETAILS</h3>
+    <div class="account-row">
+      <span>NAME</span>
+      <span id="accountName">—</span>
+    </div>
+    <div class="account-row">
+      <span>EMAIL</span>
+      <span id="accountEmail">—</span>
+    </div>
+    <button class="account-action">CHANGE PASSWORD</button>
+  </div>
 
-  <h3>PERSONAL DETAILS</h3>
-
-  <button id="logoutButton" class="back-button">
+  <button id="logoutButton" class="account-logout">
     LOG OUT
   </button>
 
-  <div class="tools-bottom">
-    <button id="backFromAccount" class="back-button">
-      ← BACK TO WORKOUT
-    </button>
-  </div>
+  <button id="backFromAccount" class="back-button">
+    ← BACK TO WORKOUT
+  </button>
 
 </section>
 <section id="oldprogressScreen" style="display:none; position:fixed; inset:0; z-index:10000; background:#101211; color:white; padding:25px; overflow-y:auto;">
