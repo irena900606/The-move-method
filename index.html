@@ -3101,6 +3101,31 @@ backToWorkoutButton.addEventListener("click", () => {
   window.scrollTo(0, 0);
   
 }) ;
+  const openAccountButton = document.getElementById("openAccount");
+const accountPage = document.getElementById("accountPage");
+
+openAccountButton.addEventListener("click", () => {
+  document.querySelector("header").style.display = "none";
+  document.querySelector(".hero").style.display = "none";
+  document.querySelector("main").style.display = "none";
+  document.querySelector(".footer").style.display = "none";
+
+  toolsPage.style.display = "none";
+  accountPage.style.display = "block";
+
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("backFromAccount").addEventListener("click", () => {
+  accountPage.style.display = "none";
+
+  document.querySelector("header").style.display = "";
+  document.querySelector(".hero").style.display = "";
+  document.querySelector("main").style.display = "";
+  document.querySelector(".footer").style.display = "";
+
+  window.scrollTo(0, 0);
+});
 </script>
 <div id="timerModal" class="timer-modal">
 
