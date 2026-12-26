@@ -2989,9 +2989,10 @@ welcomeEnter.addEventListener('click', async () => {
 
   </div>
 
-  <button id="backFromAccount" class="back-button">
-    ← BACK TO WORKOUT
-  </button>
+  <button id="backFromAccount" aria-label="Back to Workout"
+style="position:fixed; top:20px; right:15px; z-index:10000; background:transparent; border:none; color:#ffffff; font-size:32px; cursor:pointer; padding:0;">
+  ×
+</button>
 
 </section>
 <section id="oldprogressScreen" style="display:none; position:fixed; inset:0; z-index:10000; background:#101211; color:white; padding:25px; overflow-y:auto;">
