@@ -2256,7 +2256,13 @@ welcomeEnter.addEventListener('click', async () => {
       return;
     }
   }
-
+  const today = new Date();
+  displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  selectedDate = today;
+  window.moveSelectedDate = today;
+  renderCalendar();
+  showWorkoutForDate(today);
+  window.dispatchEvent(new Event("moveWeekChanged"));
   welcomeScreen.style.display = 'none';
   document.getElementById('appContainer').style.display = 'block';
 });
