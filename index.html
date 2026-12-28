@@ -2225,6 +2225,35 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     resetPasswordModal.style.display = 'flex';
   }
 });
+    const resetPasswordForm = document.getElementById('resetPasswordForm');
+
+resetPasswordForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const newPassword = document.getElementById('newPassword').value;
+  const confirmPassword = document.getElementById('confirmNewPassword').value;
+
+  if (newPassword !== confirmPassword) {
+    alert('Passwords do not match.');
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Password updated successfully! Please sign in.');
+  await supabaseClient.auth.signOut();
+
+  resetPasswordModal.style.display = 'none';
+  loginModal.style.display = 'flex';
+  window.location.hash = 'login';
+});
 document.getElementById('forgotPassword').addEventListener('click', async () => {
   const email = document.getElementById('loginEmail').value.trim();
 
