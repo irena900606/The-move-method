@@ -2141,7 +2141,47 @@ button.landing-option.landing-option-gold small{
 
   </div>
 </div>
-  
+ <!-- RESET PASSWORD -->
+<div class="login-modal" id="resetPasswordModal" style="display:none;">
+
+  <div class="login-modal-content">
+
+    <h2>
+      THE <span class="login-brand-move">MOVE</span> METHOD
+    </h2>
+
+    <h3>RESET PASSWORD</h3>
+
+    <p>Enter your new password</p>
+
+    <form id="resetPasswordForm">
+
+      <label for="newPassword">NEW PASSWORD</label>
+      <input
+        type="password"
+        id="newPassword"
+        placeholder="Enter new password"
+        minlength="6"
+        required
+      >
+
+      <label for="confirmNewPassword">CONFIRM PASSWORD</label>
+      <input
+        type="password"
+        id="confirmNewPassword"
+        placeholder="Confirm new password"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" class="login-submit">
+        UPDATE PASSWORD
+      </button>
+
+    </form>
+
+  </div>
+</div> 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://azzfyzlxeksicbtgtzsr.supabase.co';
