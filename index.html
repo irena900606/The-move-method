@@ -2187,7 +2187,9 @@ document.getElementById('forgotPassword').addEventListener('click', async () => 
     return;
   }
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+  redirectTo: 'https://irena900606.github.io/The-move-method/#reset-password'
+});
 
   if (error) {
     alert(error.message);
