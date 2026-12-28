@@ -2135,9 +2135,9 @@ button.landing-option.landing-option-gold small{
 
     </form>
 
-    <button type="button" class="forgot-password">
-      Forgot password?
-    </button>
+    <button type="button" class="forgot-password" id="forgotPassword">
+  Forgot password?
+</button>
 
   </div>
 </div>
@@ -2178,7 +2178,24 @@ landingMember.addEventListener('click', () => {
   window.location.href = 'join.html';
 });
     const loginForm = document.getElementById('loginForm');
+document.getElementById('forgotPassword').addEventListener('click', async () => {
+  const email = document.getElementById('loginEmail').value.trim();
 
+  if (!email) {
+    alert('Please enter your email first.');
+    document.getElementById('loginEmail').focus();
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Password reset email sent. Please check your inbox.');
+});
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
