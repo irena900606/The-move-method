@@ -2365,7 +2365,7 @@ await new Promise(resolve => setTimeout(resolve, 600));
 welcomeEnter.style.display = 'block';
 
 welcomeEnter.addEventListener('click', async () => {
-alert("BUTTON WORKS");
+
   if (isNewMember) {
     const { error } = await supabaseClient.auth.updateUser({
       data: { is_new_member: false }
