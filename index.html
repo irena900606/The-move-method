@@ -3321,18 +3321,7 @@ openToolsButton.addEventListener("click", () => {
   document.querySelector(".footer").style.display = "none";
 
   toolsPage.style.display = "block";
-  const { data } = await supabaseClient.auth.getUser();
-const user = data.user;
-
-if (user) {
-  const fullName = user.user_metadata.full_name || user.email.split('@')[0];
-
-  document.getElementById("accountName").textContent =
-    fullName.trim().split(/\s+/)[0];
-
-  document.getElementById("accountEmail").textContent = user.email;
-}
-  window.scrollTo(0, 0);
+   window.scrollTo(0, 0);
 });
 const backToWorkoutButton = document.getElementById("backToWorkout");
 
